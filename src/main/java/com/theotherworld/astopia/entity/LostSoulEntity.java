@@ -4,6 +4,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -22,6 +23,11 @@ public class LostSoulEntity extends Vex {
         super(type, level);
     }
 
+    @Override
+    protected void registerGoals() {
+        // No autonomous target acquisition or melee attack: the event system awakens them.
+    }
+
     public boolean wasAwakenedByAnimals() {
         return awakenedByAnimals;
     }
@@ -32,7 +38,13 @@ public class LostSoulEntity extends Vex {
         // Lost Souls are intentionally unarmed, unlike ordinary Vexes.
         setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         setDropChance(EquipmentSlot.MAINHAND, 0.0F);
-        if (level().isClientSide || getTarget() != null) return;
+        if (level().isClientSide) return;
+        if (getTarget() != null && getTarget().isAlive()) {
+            getMoveControl().setWantedPosition(getTarget().getX(), getTarget().getY() + 1.0D,
+                    getTarget().getZ(), 1.0D);
+            return;
+        }
+        if (getTarget() != null) setTarget(null);
 
         Player player = level().getNearestPlayer(this, 10.0D);
         if (player == null) return;
