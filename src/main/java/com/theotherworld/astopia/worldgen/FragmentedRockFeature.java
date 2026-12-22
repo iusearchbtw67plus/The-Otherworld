@@ -11,14 +11,17 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * Adds small satellite landmasses and occasional vertical rock spires.
- *
- * This is the first procedural layer of Astopia's hybrid geography. The
- * vanilla End island density remains the large-scale foundation; this feature
- * adds secondary fragments in otherwise empty air without replacing terrain.
+ * Adds satellite landmasses and occasional spires using Astopia's first
+ * geological palette. Large-scale terrain remains supplied by the dimension
+ * noise settings; this feature decorates empty space with smaller fragments.
  */
 public final class FragmentedRockFeature extends Feature<NoneFeatureConfiguration> {
-    private static final BlockState ROCK = Blocks.END_STONE.defaultBlockState();
+    private static final BlockState END_ROCK = Blocks.END_STONE.defaultBlockState();
+    private static final BlockState DEEP_ROCK = Blocks.DEEPSLATE.defaultBlockState();
+    private static final BlockState ANCIENT_DEBRIS = Blocks.ANCIENT_DEBRIS.defaultBlockState();
+    private static final BlockState SOUL_SAND = Blocks.SOUL_SAND.defaultBlockState();
+    private static final BlockState SOUL_SOIL = Blocks.SOUL_SOIL.defaultBlockState();
+    private static final BlockState MAGMA = Blocks.MAGMA_BLOCK.defaultBlockState();
 
     public FragmentedRockFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -29,7 +32,6 @@ public final class FragmentedRockFeature extends Feature<NoneFeatureConfiguratio
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
         BlockPos origin = context.origin();
-
         int lobes = 2 + random.nextInt(3);
         boolean placedAny = false;
 
@@ -59,7 +61,7 @@ public final class FragmentedRockFeature extends Feature<NoneFeatureConfiguratio
                         }
 
                         if (level.isEmptyBlock(target)) {
-                            level.setBlock(target, ROCK, 2);
+                            level.setBlock(target, chooseGeology(random, target.getY()), 2);
                             placedAny = true;
                         }
                     }
@@ -69,17 +71,15 @@ public final class FragmentedRockFeature extends Feature<NoneFeatureConfiguratio
             // A minority of fragments grow into narrow, irregular natural towers.
             if (random.nextInt(4) == 0) {
                 int towerHeight = 7 + random.nextInt(17);
-                int towerX = centerX;
-                int towerZ = centerZ;
                 int baseY = centerY + radiusY - 1;
 
                 for (int y = 0; y < towerHeight; y++) {
                     int width = y < 3 ? 1 : (random.nextInt(5) == 0 ? 1 : 0);
                     for (int dx = -width; dx <= width; dx++) {
                         for (int dz = -width; dz <= width; dz++) {
-                            BlockPos target = new BlockPos(towerX + dx, baseY + y, towerZ + dz);
+                            BlockPos target = new BlockPos(centerX + dx, baseY + y, centerZ + dz);
                             if (target.getY() < level.getMaxBuildHeight() && level.isEmptyBlock(target)) {
-                                level.setBlock(target, ROCK, 2);
+                                level.setBlock(target, chooseGeology(random, target.getY()), 2);
                                 placedAny = true;
                             }
                         }
@@ -89,5 +89,30 @@ public final class FragmentedRockFeature extends Feature<NoneFeatureConfiguratio
         }
 
         return placedAny;
+    }
+
+    /**
+     * Weighted material selection. End Stone remains dominant; deeper parts
+     * favor Deepslate, while soul materials, Magma and Ancient Debris are rare.
+     */
+    private static BlockState chooseGeology(RandomSource random, int y) {
+        int roll = random.nextInt(1000);
+
+        if (roll < 3) {
+            return ANCIENT_DEBRIS; // exceptionally rare mineral inclusions
+        }
+        if (roll < 15) {
+            return MAGMA; // sparse hot seams
+        }
+        if (roll < 55) {
+            return SOUL_SAND;
+        }
+        if (roll < 100) {
+            return SOUL_SOIL;
+        }
+        if (y < 96 && roll < 360) {
+            return DEEP_ROCK;
+        }
+        return END_ROCK;
     }
 }
