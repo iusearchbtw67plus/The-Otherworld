@@ -13,7 +13,8 @@
   "carvers": {},
   "features": [
     [
-      "astopia:fragmented_rock"
+      "astopia:fragmented_rock",
+      "astopia:ruined_structure"
     ],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], []
   ]
