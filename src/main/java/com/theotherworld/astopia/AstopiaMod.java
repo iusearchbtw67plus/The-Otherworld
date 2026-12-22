@@ -1,6 +1,7 @@
 package com.theotherworld.astopia;
 
 import com.theotherworld.astopia.worldgen.FragmentedRockFeature;
+import com.theotherworld.astopia.entity.AstopiaEntities;
 import com.theotherworld.astopia.worldgen.DeepslateHollowFeature;
 import com.theotherworld.astopia.worldgen.RuinedStructureFeature;
 import net.minecraft.core.registries.Registries;
@@ -40,5 +41,6 @@ public final class AstopiaMod {
     public AstopiaMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         FEATURES.register(modEventBus);
+        AstopiaEntities.register(modEventBus);
     }
 }
