@@ -1,6 +1,7 @@
 package com.theotherworld.astopia;
 
 import com.theotherworld.astopia.worldgen.FragmentedRockFeature;
+import com.theotherworld.astopia.worldgen.DeepslateHollowFeature;
 import com.theotherworld.astopia.worldgen.RuinedStructureFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -27,6 +28,10 @@ public final class AstopiaMod {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> FRAGMENTED_ROCK =
             FEATURES.register("fragmented_rock",
                     () -> new FragmentedRockFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> DEEPSLATE_HOLLOW =
+            FEATURES.register("deepslate_hollow",
+                    () -> new DeepslateHollowFeature(NoneFeatureConfiguration.CODEC));
 
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> RUINED_STRUCTURE =
             FEATURES.register("ruined_structure",
