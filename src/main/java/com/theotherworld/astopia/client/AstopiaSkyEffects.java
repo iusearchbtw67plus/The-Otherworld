@@ -45,7 +45,6 @@ public final class AstopiaSkyEffects extends DimensionSpecialEffects {
     public boolean renderSky(ClientLevel level, int ticks, float partialTick,
                              com.mojang.blaze3d.vertex.PoseStack poseStack, Camera camera,
                              Matrix4f projectionMatrix, boolean isFoggy, Runnable setupFog) {
-        RenderSystem.disableTexture();
         RenderSystem.disableBlend();
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
@@ -61,7 +60,6 @@ public final class AstopiaSkyEffects extends DimensionSpecialEffects {
 
         poseStack.popPose();
         RenderSystem.depthMask(true);
-        RenderSystem.enableTexture();
         return true;
     }
 
