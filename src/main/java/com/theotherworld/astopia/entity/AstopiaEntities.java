@@ -6,6 +6,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Vex;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -49,5 +50,15 @@ public final class AstopiaEntities {
 
     public static void register(IEventBus bus) {
         TYPES.register(bus);
+        bus.addListener(AstopiaEntities::registerAttributes);
+    }
+
+    /** Register the vanilla attribute sets inherited by Astopia's custom mobs. */
+    private static void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(GHASTH.get(), Ghast.createAttributes().build());
+        event.put(GUARDIAN_GHASTH.get(), Ghast.createAttributes().build());
+        event.put(AGGRESSIVE_GHASTH.get(), Ghast.createAttributes().build());
+        event.put(SKELETON_CREEPER.get(), Creeper.createAttributes().build());
+        event.put(LOST_SOUL.get(), Vex.createAttributes().build());
     }
 }
