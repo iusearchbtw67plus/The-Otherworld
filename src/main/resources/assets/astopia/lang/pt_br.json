@@ -1,3 +1,8 @@
 {
-  "dimension.astopia.astopia": "Astōpia"
+  "dimension.astopia.astopia": "Astōpia",
+  "entity.astopia.ghasth": "Ghasth",
+  "entity.astopia.guardian_ghasth": "Ghasth Guardião",
+  "entity.astopia.aggressive_ghasth": "Ghasth Agressivo",
+  "entity.astopia.skeleton_creeper": "Creeper Esqueleto",
+  "entity.astopia.lost_soul": "Alma Perdida"
 }
