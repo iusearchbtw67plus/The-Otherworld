@@ -2,7 +2,7 @@ package com.theotherworld.astopia.item;
 
 import com.theotherworld.astopia.entity.AstopiaEntities;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SpawnEggItem;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -13,7 +13,7 @@ public final class AstopiaItems {
             DeferredRegister.create(ForgeRegistries.ITEMS, "astopia");
 
     public static final RegistryObject<Item> GHASTH_SPAWN_EGG = ITEMS.register("ghasth_spawn_egg",
-            () -> new SpawnEggItem(AstopiaEntities.GHASTH, 0x243C63, 0x54C9D0, new Item.Properties()));
+            () -> new ForgeSpawnEggItem(AstopiaEntities.GHASTH, 0x243C63, 0x54C9D0, new Item.Properties()));
     public static final RegistryObject<Item> GUARDIAN_GHASTH_SPAWN_EGG = ITEMS.register("guardian_ghasth_spawn_egg",
             () -> new SpawnEggItem(AstopiaEntities.GUARDIAN_GHASTH, 0x17152F, 0xA58BCE, new Item.Properties()));
     public static final RegistryObject<Item> AGGRESSIVE_GHASTH_SPAWN_EGG = ITEMS.register("aggressive_ghasth_spawn_egg",
