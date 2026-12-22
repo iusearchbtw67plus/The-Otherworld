@@ -1,3 +1,8 @@
 {
-  "dimension.astopia.astopia": "Astōpia"
+  "dimension.astopia.astopia": "Astōpia",
+  "entity.astopia.ghasth": "Ghasth",
+  "entity.astopia.guardian_ghasth": "Guardian Ghasth",
+  "entity.astopia.aggressive_ghasth": "Aggressive Ghasth",
+  "entity.astopia.skeleton_creeper": "Skeleton Creeper",
+  "entity.astopia.lost_soul": "Lost Soul"
 }
