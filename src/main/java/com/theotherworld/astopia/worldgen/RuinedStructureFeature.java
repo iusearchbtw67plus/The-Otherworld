@@ -1,6 +1,8 @@
 package com.theotherworld.astopia.worldgen;
 
 import com.mojang.serialization.Codec;
+import com.theotherworld.astopia.entity.AstopiaEntities;
+import com.theotherworld.astopia.entity.GuardianGhasthEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -102,6 +104,17 @@ public final class RuinedStructureFeature extends Feature<NoneFeatureConfigurati
             int z = random.nextInt(half * 4 + 1) - half * 2;
             if (Math.abs(x) <= half && Math.abs(z) <= half) continue;
             placeIfAir(level, base.offset(x, 0, z), randomBlock(random));
+        }
+
+        // Guardians are uncommon sentinels anchored to the ruins themselves.
+        if (random.nextInt(3) == 0) {
+            GuardianGhasthEntity guardian = AstopiaEntities.GUARDIAN_GHASTH.get().create(level.getLevel());
+            if (guardian != null) {
+                guardian.moveTo(base.getX() + 0.5D, base.getY() + 1.0D, base.getZ() + 0.5D,
+                        random.nextFloat() * 360.0F, 0.0F);
+                guardian.setPersistenceRequired();
+                level.addFreshEntity(guardian);
+            }
         }
 
         return true;
