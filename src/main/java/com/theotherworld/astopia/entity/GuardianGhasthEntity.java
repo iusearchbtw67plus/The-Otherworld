@@ -46,7 +46,7 @@ public class GuardianGhasthEntity extends Ghast {
 
         if (burstShotsRemaining > 0 && now >= nextBurstShot) {
             Vec3 aim = target.getEyePosition().subtract(getEyePosition()).normalize();
-            DragonFireball shot = new DragonFireball(level(), this, aim);
+            DragonFireball shot = new DragonFireball(level(), this, aim.x, aim.y, aim.z);
             shot.setPos(getX(), getY() + getBbHeight() * 0.5D, getZ());
             level().addFreshEntity(shot);
             burstShotsRemaining--;
