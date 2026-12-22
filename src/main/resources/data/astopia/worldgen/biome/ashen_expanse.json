@@ -21,6 +21,18 @@
         "weight": 8,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "astopia:skeleton_creeper",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "astopia:lost_soul",
+        "weight": 5,
+        "minCount": 2,
+        "maxCount": 4
       }
     ],
     "creature": [
@@ -35,6 +47,12 @@
         "weight": 24,
         "minCount": 2,
         "maxCount": 3
+      },
+      {
+        "type": "astopia:ghasth",
+        "weight": 24,
+        "minCount": 1,
+        "maxCount": 2
       }
     ]
   },
