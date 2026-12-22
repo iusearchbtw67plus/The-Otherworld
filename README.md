@@ -33,9 +33,9 @@ The current terrain architecture combines two layers:
 1. Minecraft's End noise settings provide the large-scale floating-island and void foundation.
 2. The custom `astopia:fragmented_rock` placed feature adds smaller satellite rock masses and occasional narrow natural spires in open air.
 
-The custom biome `astopia:ashen_expanse` is assigned to the dimension and hosts the new feature. The feature currently uses End Stone as a temporary development material; a dedicated Astōpia geological palette is planned for a later milestone.
+The custom biome `astopia:ashen_expanse` is assigned to the dimension and hosts the new feature. The feature now uses a first-pass vanilla geological palette: End Stone is the dominant rock, Deepslate is weighted toward lower elevations, Soul Sand and Soul Soil appear as uncommon deposits, Magma Blocks form sparse hot inclusions, and Ancient Debris is exceptionally rare. These are procedural material weights for the prototype, not yet a full layered geology or vein system.
 
-**Known limitations:** this is an early procedural prototype, not the final geography. It does not yet generate monumental cave networks, large connected astro-islands, settlements, custom planetary regions, or the binary-star sky. The End noise settings remain a temporary foundation and will be replaced as the original terrain system matures.
+**Known limitations:** this is an early procedural prototype, not the final geography. The current palette is distributed by weighted block selection rather than coherent geological strata or connected ore veins. It does not yet generate monumental cave networks, large connected astro-islands, settlements, custom planetary regions, or the binary-star sky. The End noise settings remain a temporary foundation and will be replaced as the original terrain system matures.
 
 ### Build
 
