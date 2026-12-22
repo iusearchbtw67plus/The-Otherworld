@@ -2,14 +2,15 @@
 
 A Minecraft Java 1.20.1 dimension mod built for Minecraft Forge 47.2.0 and Java 17.
 
-## Current milestone: 0.1.0 — dimension scaffold
+## Current milestone: 0.2.0 — hybrid fragmented terrain prototype
 
-This first milestone establishes the Forge project and registers the dimension through data-pack resources.
+This milestone introduces Astōpia's first custom procedural terrain layer.
 
 - Dimension ID: `astopia:astopia`
 - Target: Minecraft Java 1.20.1
 - Mod loader: Minecraft Forge 47.2.0
 - Java: 17
+- Custom biome: `astopia:ashen_expanse`
 
 ### Entering the dimension
 
@@ -25,17 +26,16 @@ Return to the Overworld with:
 /execute in minecraft:overworld run tp @s 0 100 0
 ```
 
-### World-generation status
+### Hybrid geography — implementation status
 
-The current generator intentionally uses Minecraft's End noise settings as a temporary technical prototype. It provides an initial void-and-island environment, but it is **not** the final Astōpia terrain.
+The current terrain architecture combines two layers:
 
-The following canon elements remain design requirements for future milestones:
+1. Minecraft's End noise settings provide the large-scale floating-island and void foundation.
+2. The custom `astopia:fragmented_rock` placed feature adds smaller satellite rock masses and occasional narrow natural spires in open air.
 
-- Fragmented astro-islands and separated landmasses.
-- Natural towers, monumental caverns and vertical navigation.
-- Small settlements integrated into unusual geology.
-- A sky presentation that communicates the binary-star system.
-- No assumptions about gravity, atmosphere, temperature, species or orbital mechanics until those systems are designed.
+The custom biome `astopia:ashen_expanse` is assigned to the dimension and hosts the new feature. The feature currently uses End Stone as a temporary development material; a dedicated Astōpia geological palette is planned for a later milestone.
+
+**Known limitations:** this is an early procedural prototype, not the final geography. It does not yet generate monumental cave networks, large connected astro-islands, settlements, custom planetary regions, or the binary-star sky. The End noise settings remain a temporary foundation and will be replaced as the original terrain system matures.
 
 ### Build
 
@@ -47,14 +47,16 @@ gradle build
 
 The mod jar is produced in `build/libs/`.
 
+GitHub Actions also builds the project on pushes and pull requests. Download the `astopia-forge-1.20.1` artifact from a successful workflow run.
+
 For development, import this Gradle project into IntelliJ IDEA or Eclipse with the ForgeGradle plugin.
 
 ## Roadmap
 
 1. **0.1.0** — Forge project and registered dimension scaffold.
-2. **0.2.0** — original fragmented terrain generation.
-3. **0.3.0** — Astōpia blocks, geology and environmental palette.
-4. **0.4.0** — towers, caverns and modular settlements.
+2. **0.2.0** — hybrid fragmented terrain prototype: custom biome, satellite rock masses and natural spires.
+3. **0.3.0** — original noise-based astro-islands and Astōpia geological palette.
+4. **0.4.0** — monumental caverns, vertical formations and modular settlements.
 5. **0.5.0** — custom sky rendering and binary-star visual treatment.
 6. **0.6.0** — exploration mechanics and inter-region traversal.
 
