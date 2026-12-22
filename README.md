@@ -1,63 +1,89 @@
 # Astōpia — The Otherworld
 
-A Minecraft Java 1.20.1 dimension mod built for Minecraft Forge 47.2.0 and Java 17.
+A Minecraft Java 1.20.1 dimension and creature mod built for Minecraft Forge 47.2.0 and Java 17.
 
-## Current milestone: 0.2.0 — hybrid fragmented terrain prototype
+## Current status
 
-This milestone introduces Astōpia's first custom procedural terrain layer.
+**Development prototype — builds on GitHub Actions.** The repository contains the dimension scaffold, first-pass world generation, environmental structures, five custom creature registrations, basic behaviors, and spawn eggs. This is not yet a polished public release: custom entity textures/models, in-game QA, and balancing remain outstanding.
 
-- Dimension ID: `astopia:astopia`
-- Target: Minecraft Java 1.20.1
-- Mod loader: Minecraft Forge 47.2.0
+- Minecraft: Java Edition 1.20.1
+- Forge: 47.2.0
 - Java: 17
-- Custom biome: `astopia:ashen_expanse`
+- Mod ID: `astopia`
+- Dimension: `astopia:astopia`
+- Main biome: `astopia:ashen_expanse`
 
-### Entering the dimension
+## Installing / building
 
-After launching a world with the mod installed, use:
+Use Java 17 and Gradle 8.8 (or a compatible Gradle 8.x installation).
+
+```bash
+gradle --no-daemon build
+```
+
+The mod JAR is produced in `build/libs/`. GitHub Actions builds every push to `main`; download the `astopia-forge-1.20.1` artifact from a successful workflow run. Install the resulting JAR in a Forge 1.20.1 instance.
+
+## Entering Astōpia
+
+After creating a world with the mod installed, use:
 
 ```mcfunction
 /execute in astopia:astopia run tp @s 0 100 0
 ```
 
-Return to the Overworld with:
+Return to the Overworld:
 
 ```mcfunction
 /execute in minecraft:overworld run tp @s 0 100 0
 ```
 
-### Hybrid geography — implementation status
+The current dimension temporarily uses vanilla End noise as a floating-island/void foundation. The custom feature adds secondary rock masses and occasional spires. Ruined structures and surface deepslate hollows are procedural features in the Astōpia biome. The current rock palette is a prototype weighted selection, not a finished geological simulation.
 
-The current terrain architecture combines two layers:
+## Creatures
 
-1. Minecraft's End noise settings provide the large-scale floating-island and void foundation.
-2. The custom `astopia:fragmented_rock` placed feature adds smaller satellite rock masses and occasional narrow natural spires in open air.
+Five custom entities are registered and have spawn eggs in the Creative Mode Spawn Eggs tab:
 
-The custom biome `astopia:ashen_expanse` is assigned to the dimension and hosts the terrain and ruin features. A second procedural feature places small abandoned building attempts only when it finds a solid rock surface: broken 5–9 block footprints, partial wall runs, uneven corner columns, missing entrances, isolated roof/lintel remnants and scattered rubble. The structures deliberately vary in height and completeness, using cracked End Stone masonry with restrained Deepslate, Soul Soil and rare Magma accents. They are sparse and never form intact, repetitive houses. The feature now uses a first-pass vanilla geological palette: End Stone is the dominant rock, Deepslate is weighted toward lower elevations, Soul Sand and Soul Soil appear as uncommon deposits, Magma Blocks form sparse hot inclusions, and Ancient Debris is exceptionally rare. These are procedural material weights for the prototype, not yet a full layered geology or vein system.
+| Entity ID | Current behavior |
+|---|---|
+| `astopia:ghasth` | Peaceful flying mount; can be saddled and ridden. |
+| `astopia:guardian_ghasth` | Ruin guardian; fires three Dragon Fireballs with a 15-second burst cooldown. Has a 1-in-8 chance to summon an Aggressive Ghasth when hurt. |
+| `astopia:aggressive_ghasth` | Hostile Ghast-based creature using vanilla Ghast combat AI. |
+| `astopia:skeleton_creeper` | Does not pursue; begins its fuse when a player is within 3 blocks. |
+| `astopia:lost_soul` | Unarmed Vex-based spirit. Nearby creature kills awaken souls toward the player; five death-awakened souls become Vexes. Animal proximity can awaken five souls into Allays. |
 
-**Known limitations:** this is an early procedural prototype, not the final geography. The current palette is distributed by weighted block selection rather than coherent geological strata or connected ore veins. It does not yet generate monumental cave networks, large connected astro-islands, designed settlements, custom planetary regions, or the binary-star sky. The ruins are environmental fragments, not populated towns or evidence of a defined civilization history. The End noise settings remain a temporary foundation and will be replaced as the original terrain system matures.
+Summon entities directly for testing:
 
-### Build
-
-Requirements: JDK 17 and Gradle 8.x.
-
-```bash
-gradle build
+```mcfunction
+/summon astopia:ghasth ~ ~ ~
+/summon astopia:guardian_ghasth ~ ~ ~
+/summon astopia:aggressive_ghasth ~ ~ ~
+/summon astopia:skeleton_creeper ~ ~ ~
+/summon astopia:lost_soul ~ ~ ~
 ```
 
-The mod jar is produced in `build/libs/`.
+The spawn eggs are also available in Creative Mode. Ghasth can be saddled by using a saddle on it, then mounted by interacting again.
 
-GitHub Actions also builds the project on pushes and pull requests. Download the `astopia-forge-1.20.1` artifact from a successful workflow run.
+## World generation
 
-For development, import this Gradle project into IntelliJ IDEA or Eclipse with the ForgeGradle plugin.
+- **Fragmented rock masses:** small satellite lobes and natural spires using an End Stone / Deepslate-centered palette.
+- **Ruins:** small, incomplete building fragments with broken foundations, partial walls, exposed columns, and rubble.
+- **Deepslate hollows:** rounded, partially buried surface shelters with sculk inside; a Warden is exceptionally rare.
+- **Biome fauna:** Brown Mooshrooms, Endermites, Skeleton Horses, Phantoms, plus Astōpia creatures. Some vanilla mobs have special spawn conditions, so actual natural spawn rates should be verified in-game.
 
-## Roadmap
+## Known limitations before a polished release
 
-1. **0.1.0** — Forge project and registered dimension scaffold.
-2. **0.2.0** — hybrid fragmented terrain prototype: custom biome, satellite rock masses and natural spires.
-3. **0.3.0** — original noise-based astro-islands and Astōpia geological palette.
-4. **0.4.0** — monumental caverns, vertical formations and modular settlements.
-5. **0.5.0** — custom sky rendering and binary-star visual treatment.
-6. **0.6.0** — exploration mechanics and inter-region traversal.
+- Custom mob skins, models, and animations are not yet implemented; current entities use vanilla Ghast, Creeper, and Vex renderers.
+- The dimension's terrain still relies on vanilla End noise; the planned original astro-island generator and binary-star sky are not implemented.
+- Procedural structures and mob behavior have passed code compilation only; survival gameplay, multiplayer synchronization, and world-generation distribution still require in-game testing.
+- Guardian placement and the rare Warden chance need gameplay balance checks.
+- No dedicated quest progression, settlement system, or transport network is implemented.
 
-The specification supplied for Astōpia is the canon reference. Unspecified world properties are intentionally left open.
+## Development roadmap
+
+1. Original Astōpia terrain and geological layers.
+2. Monumental cave systems, larger formations, and modular settlements.
+3. Custom binary-star sky and dimension atmosphere.
+4. Exclusive entity textures, models, and animations.
+5. In-game QA, spawn/balance tuning, and a tagged release.
+
+The worldbuilding canon intentionally leaves unspecified planetary properties open. Astōpia is conceived as a vast, fragmented extraterrestrial landscape with two central stars, monumental natural forms, sparse settlements, and large stretches of empty space.
