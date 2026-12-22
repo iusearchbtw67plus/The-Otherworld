@@ -8,7 +8,16 @@
     "water_color": 4159204,
     "water_fog_color": 329011
   },
-  "spawners": {},
+  "spawners": {
+    "monster": [
+      { "type": "minecraft:phantom", "weight": 18, "minCount": 1, "maxCount": 2 },
+      { "type": "minecraft:endermite", "weight": 8, "minCount": 1, "maxCount": 2 }
+    ],
+    "creature": [
+      { "type": "minecraft:skeleton_horse", "weight": 3, "minCount": 1, "maxCount": 2 },
+      { "type": "minecraft:mooshroom", "weight": 5, "minCount": 1, "maxCount": 2 }
+    ]
+  },
   "spawn_costs": {},
   "carvers": {},
   "features": [
