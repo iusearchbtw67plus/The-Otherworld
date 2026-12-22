@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:the_end",
+  "type": "astopia:astopia",
   "generator": {
     "type": "minecraft:noise",
     "settings": "minecraft:end",
