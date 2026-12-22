@@ -4,5 +4,10 @@
   "entity.astopia.guardian_ghasth": "Guardian Ghasth",
   "entity.astopia.aggressive_ghasth": "Aggressive Ghasth",
   "entity.astopia.skeleton_creeper": "Skeleton Creeper",
-  "entity.astopia.lost_soul": "Lost Soul"
+  "entity.astopia.lost_soul": "Lost Soul",
+  "item.astopia.ghasth_spawn_egg": "Ghasth Spawn Egg",
+  "item.astopia.guardian_ghasth_spawn_egg": "Guardian Ghasth Spawn Egg",
+  "item.astopia.aggressive_ghasth_spawn_egg": "Aggressive Ghasth Spawn Egg",
+  "item.astopia.skeleton_creeper_spawn_egg": "Skeleton Creeper Spawn Egg",
+  "item.astopia.lost_soul_spawn_egg": "Lost Soul Spawn Egg"
 }
