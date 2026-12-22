@@ -23,7 +23,7 @@ import org.joml.Matrix4f;
 @Mod.EventBusSubscriber(modid = "astopia", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class AstopiaSkyEffects extends DimensionSpecialEffects {
     public AstopiaSkyEffects() {
-        super(Float.NaN, false, SkyType.NONE, false, true);
+        super(Float.NaN, false, SkyType.NORMAL, false, true);
     }
 
     @SubscribeEvent
