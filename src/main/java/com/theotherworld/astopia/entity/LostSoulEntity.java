@@ -1,7 +1,8 @@
 package com.theotherworld.astopia.entity;
 
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
@@ -28,6 +29,9 @@ public class LostSoulEntity extends Vex {
     @Override
     public void tick() {
         super.tick();
+        // Lost Souls are intentionally unarmed, unlike ordinary Vexes.
+        setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        setDropChance(EquipmentSlot.MAINHAND, 0.0F);
         if (level().isClientSide || getTarget() != null) return;
 
         Player player = level().getNearestPlayer(this, 10.0D);
@@ -35,7 +39,8 @@ public class LostSoulEntity extends Vex {
 
         AABB area = getBoundingBox().inflate(8.0D);
         boolean animalNearby = !level().getEntitiesOfClass(Animal.class, area,
-                animal -> animal.isAlive()).isEmpty();
+                animal -> animal.isAlive()
+                        && animal.distanceToSqr(player) <= 12.0D * 12.0D).isEmpty();
         if (!animalNearby) return;
 
         awakenedByAnimals = true;
