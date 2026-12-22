@@ -4,5 +4,10 @@
   "entity.astopia.guardian_ghasth": "Ghasth Guardião",
   "entity.astopia.aggressive_ghasth": "Ghasth Agressivo",
   "entity.astopia.skeleton_creeper": "Creeper Esqueleto",
-  "entity.astopia.lost_soul": "Alma Perdida"
+  "entity.astopia.lost_soul": "Alma Perdida",
+  "item.astopia.ghasth_spawn_egg": "Ovo de Ghasth",
+  "item.astopia.guardian_ghasth_spawn_egg": "Ovo de Ghasth Guardião",
+  "item.astopia.aggressive_ghasth_spawn_egg": "Ovo de Ghasth Agressivo",
+  "item.astopia.skeleton_creeper_spawn_egg": "Ovo de Creeper Esqueleto",
+  "item.astopia.lost_soul_spawn_egg": "Ovo de Alma Perdida"
 }
