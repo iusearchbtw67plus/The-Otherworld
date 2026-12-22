@@ -1,0 +1,16 @@
+{
+  "feature": "astopia:ruined_structure",
+  "placement": [
+    { "type": "minecraft:rarity_filter", "chance": 8 },
+    { "type": "minecraft:in_square" },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": { "absolute": 76 },
+        "max_inclusive": { "absolute": 168 }
+      }
+    },
+    { "type": "minecraft:biome" }
+  ]
+}
