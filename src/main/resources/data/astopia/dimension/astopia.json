@@ -5,7 +5,7 @@
     "settings": "minecraft:end",
     "biome_source": {
       "type": "minecraft:fixed",
-      "biome": "minecraft:the_end"
+      "biome": "astopia:ashen_expanse"
     }
   }
 }
