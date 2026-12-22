@@ -66,7 +66,7 @@ public final class DeepslateHollowFeature extends Feature<NoneFeatureConfigurati
 
                     if (d < 0.78D + wobble) {
                         if (!level.isEmptyBlock(target)) level.setBlock(target, Blocks.CAVE_AIR.defaultBlockState(), 2);
-                    } else if (d < 1.55D + wobble && level.isEmptyBlock(target)) {
+                    } else if (d < 1.55D + wobble && !level.isEmptyBlock(target)) {
                         level.setBlock(target, shellBlock(random), 2);
                     }
                 }
